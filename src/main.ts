@@ -1,73 +1,59 @@
-// CMPM 121 Smelly Code Activity
+// CMPM 121 S05 Assignment
+// Yahir R
 
-// This variable keeps track of the counter
+const INCREMENT_ID = "increment";
+const DECREMENT_ID = "dec";
+const RESET_ID = "reset";
+const COUNTER_ID = "counter";
+const EVEN_COLOR = "lightblue";
+const ODD_COLOR = "pink";
+const TITLE_TEXT = "CMPM 121 Project";
+
 let c = 0;
 
-// These constants are for button IDs and heading text
-const a = "increment", b = "counter", h = "CMPM 121 Project";
+function updateUI(counterEl: HTMLElement) {
+  counterEl.innerHTML = `${c}`;
+  document.title = `Clicked ${c}`;
+  document.body.style.backgroundColor = c % 2 ? ODD_COLOR : EVEN_COLOR;
+}
 
-function setup() {
-  // Create the HTML for the counter
+function createUI() {
   document.body.innerHTML = `
-    <h1>${h}</h1>
-    <p>Counter: <span id="${b}">0</span></p>
-    <button id="${a}">Click Me!</button>
-    <button id="dec">Decrement</button>
-    <button id="reset">Reset</button>
+    <h1>${TITLE_TEXT}</h1>
+    <p>Counter: <span id="${COUNTER_ID}">0</span></p>
+    <button id="${INCREMENT_ID}">Click Me!</button>
+    <button id="${DECREMENT_ID}">Decrement</button>
+    <button id="${RESET_ID}">Reset</button>
   `;
+}
 
-  // Get the increment button element from the document
-  const bI = document.getElementById(a);
-  // Get the decrement button element from the document
-  const bD = document.getElementById("dec");
-  // Get the reset button element from the document
-  const bR = document.getElementById("reset");
-  // Get the counter span element from the document
-  const ctr = document.getElementById(b);
+function attachEventListeners() {
+  const bI = document.getElementById(INCREMENT_ID);
+  const bD = document.getElementById(DECREMENT_ID);
+  const bR = document.getElementById(RESET_ID);
+  const ctr = document.getElementById(COUNTER_ID);
 
-  // Check if any element is missing, then exit the function
   if (!bI || !bD || !bR || !ctr) return;
 
-  // Add click event to the increment button
   bI.addEventListener("click", () => {
-    // Increase the counter by 1
     c++;
-    // Update the counter display
-    ctr.innerHTML = `${c}`;
-    // Update the document title
-    document.title = "Clicked " + c;
-    // Change the background color based on even/odd count
-    document.body.style.backgroundColor = c % 2 ? "pink" : "lightblue";
+    updateUI(ctr);
   });
 
-  // Add click event to the decrement button
   bD.addEventListener("click", () => {
-    // Decrease the counter by 1
     c--;
-    // Update the counter display
-    ctr.innerHTML = `${c}`;
-    // Update the document title
-    document.title = "Clicked " + c;
-    // Change the background color based on even/odd count
-    document.body.style.backgroundColor = c % 2 ? "pink" : "lightblue";
+    updateUI(ctr);
   });
 
-  // Add click event to the reset button
   bR.addEventListener("click", () => {
-    // Reset the counter to 0
     c = 0;
-    // Update the counter display
-    ctr.innerHTML = `${c}`;
-    // Update the document title
-    document.title = "Clicked " + c;
-    // Change the background color based on even/odd count
-    document.body.style.backgroundColor = c % 2 ? "pink" : "lightblue";
+    updateUI(ctr);
   });
 }
 
-function start() {
-  // Call setup to initialize the UI
-  setup();
+function setup() {
+  createUI();
+  attachEventListeners();
 }
-// Start the counter app
-start();
+
+setup();
